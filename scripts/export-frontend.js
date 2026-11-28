@@ -16,7 +16,8 @@ if (!existsSync(deployed)) {
 const address = JSON.parse(readFileSync(deployed, "utf8"))["KumaTokenModule#KumaToken"];
 const { abi } = JSON.parse(readFileSync(artifact, "utf8"));
 
-const out = "frontend/contract.json";
+// The local chain resets on every restart, so it goes in a git-ignored file.
+const out = chainId === 31337 ? "frontend/contract.local.json" : "frontend/contract.json";
 let all = {};
 if (existsSync(out)) all = JSON.parse(readFileSync(out, "utf8"));
 all[chainId] = { address, abi };

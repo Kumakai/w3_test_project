@@ -1,4 +1,4 @@
-import { ethers } from "/vendor/ethers.min.js";
+import { ethers } from "./vendor/ethers.min.js";
 
 const NETWORK_NAMES = { 1: "Ethereum", 11155111: "Sepolia", 31337: "Hardhat (local)" };
 
@@ -24,12 +24,16 @@ function errorMessage(err) {
   return err?.shortMessage ?? err?.message ?? String(err);
 }
 
+// contract.json holds public deployments (committed, published to the website).
+// contract.local.json holds the local Hardhat chain (git-ignored, only on your PC).
 async function loadDeployments() {
-  try {
-    const res = await fetch("contract.json", { cache: "no-store" });
-    if (res.ok) deployments = await res.json();
-  } catch {
-    deployments = {};
+  for (const file of ["contract.json", "contract.local.json"]) {
+    try {
+      const res = await fetch(file, { cache: "no-store" });
+      if (res.ok) Object.assign(deployments, await res.json());
+    } catch {
+      // Missing file: nothing deployed there yet.
+    }
   }
 }
 
@@ -77,7 +81,7 @@ async function refresh() {
     setStatus(
       known.length
         ? `KUMA isn't deployed on this network. Switch your wallet to: ${known.join(", ")}.`
-        : "No KUMA deployment found yet. Run `npm run deploy:local` first.",
+        : "The KUMA token hasn't been deployed to a network yet.",
       "error",
     );
     return;

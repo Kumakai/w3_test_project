@@ -8,7 +8,8 @@
     "node": "hardhat node",
     "deploy:local": "hardhat ignition deploy ignition/modules/KumaToken.ts --network localhost --reset && node scripts/export-frontend.js 31337",
     "deploy:sepolia": "hardhat ignition deploy ignition/modules/KumaToken.ts --network sepolia && node scripts/export-frontend.js 11155111",
-    "frontend": "node scripts/serve.js"
+    "frontend": "node scripts/serve.js",
+    "build:site": "node scripts/build-site.js"
   },
   "repository": {
     "type": "git",

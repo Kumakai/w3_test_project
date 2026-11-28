@@ -8,7 +8,8 @@ coverage/
 
 # Local-chain deployments are throwaway (the chain resets every time `npm run node` restarts)
 ignition/deployments/chain-31337/
-frontend/contract.json
+frontend/contract.local.json
+_site/
 
 .env
 .DS_Store

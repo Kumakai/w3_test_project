@@ -34,7 +34,7 @@ Use three terminals, all in the project folder.
    npm run node
    ```
 
-2. Deploy the token to it. This also writes `frontend/contract.json` so the page knows the contract address.
+2. Deploy the token to it. This also writes `frontend/contract.local.json` so the page knows the contract address.
 
    ```bash
    npm run deploy:local
@@ -73,7 +73,19 @@ Then deploy:
 npm run deploy:sepolia
 ```
 
-Switch MetaMask to Sepolia and the page will use that deployment.
+This writes the address to `frontend/contract.json`. Commit and push that file, and the live website at kumakami.space picks it up. Switch MetaMask to Sepolia and the page will use that deployment.
+
+## Website (kumakami.space)
+
+The dApp is live at https://kumakami.space and updates automatically:
+
+1. Push to the `kumakami_space` branch.
+2. The **Publish site** GitHub Action (`.github/workflows/publish-site.yml`) runs `npm run build:site`, which copies `frontend/` plus ethers.js into `_site/`, and pushes that to the `site` branch.
+3. Hostinger auto-deploys the `site` branch to the website.
+
+Don't edit the `site` branch by hand: it's overwritten on every publish.
+
+To preview the exact files that get published, run `npm run build:site` and look in `_site/`.
 
 ## Troubleshooting
 
