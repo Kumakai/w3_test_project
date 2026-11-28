@@ -1,11 +1,17 @@
 # w3_test_project
 
-Personal web3 test project: **KUMA**, an ERC-20 token, plus a small web page (dApp) that connects to MetaMask and lets you send and mint it.
+Personal web3 test project behind **kumakami.space** (Sepolia test network only):
+
+- **Hub** (`/`): terminal-style landing page with a Connect Wallet panel (address, network, balance, switch to Sepolia).
+- **KUMA token** (`/token/`): an ERC-20 token plus a small dApp that connects to MetaMask and lets you send and mint it.
+
+Coming later: an on-chain leaderboard for New World Order runs. Scores are reported by the game in the browser and can be faked: it's a demo, not a competition.
 
 - `contracts/KumaToken.sol`: the token. 100,000 KUMA go to the deployer, the owner can mint more up to a 1,000,000 cap, and anyone can burn their own tokens. Built on OpenZeppelin.
 - `test/KumaToken.ts`: tests (Hardhat 3 + Mocha + ethers).
 - `ignition/modules/KumaToken.ts`: deployment module (Hardhat Ignition).
-- `frontend/`: the dApp (plain HTML/JS + ethers.js, no build step).
+- `hub/`: the kumakami.space landing page (plain HTML/CSS/JS, no libraries).
+- `frontend/`: the KUMA token dApp, published at `/token/` (plain HTML/JS + ethers.js, no build step).
 
 ## Requirements
 
@@ -40,7 +46,7 @@ Use three terminals, all in the project folder.
    npm run deploy:local
    ```
 
-3. Start the web page, then open http://localhost:5173
+3. Start the website, then open http://localhost:5173 (hub) and http://localhost:5173/token/ (token dApp)
 
    ```bash
    npm run frontend
@@ -77,10 +83,10 @@ This writes the address to `frontend/contract.json`. Commit and push that file, 
 
 ## Website (kumakami.space)
 
-The dApp is live at https://kumakami.space and updates automatically:
+The hub is live at https://kumakami.space and the token dApp at https://kumakami.space/token/. Both update automatically:
 
 1. Push to the `kumakami_space` branch.
-2. The **Publish site** GitHub Action (`.github/workflows/publish-site.yml`) runs `npm run build:site`, which copies `frontend/` plus ethers.js into `_site/`, and pushes that to the `site` branch.
+2. The **Publish site** GitHub Action (`.github/workflows/publish-site.yml`) runs `npm run build:site`, which copies `hub/` into `_site/` and `frontend/` plus ethers.js into `_site/token/`, and pushes that to the `site` branch.
 3. Hostinger auto-deploys the `site` branch to the website.
 
 Don't edit the `site` branch by hand: it's overwritten on every publish.

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kumakami.space // Web3 Hub</title>
+  <meta name="description" content="Kumakami's Web3 hub: wallet login and an on-chain game leaderboard on the Sepolia test network." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+
+  <main class="terminal-card">
+    <header class="terminal-header">
+      <div class="terminal-title">root@kuma-ai:~# ./web3-hub.sh --net=sepolia</div>
+      <div class="terminal-controls" aria-hidden="true">
+        <span class="control-dot"></span>
+        <span class="control-dot"></span>
+        <span class="control-dot active"></span>
+      </div>
+    </header>
+
+    <div class="terminal-body">
+      <div class="status-bar">
+        <span class="status-dot"></span>
+        <span>Status: Online [Kuma-Hub] // Testnet</span>
+      </div>
+
+      <h1 class="name-heading">&gt; Kumakami.space<span class="cursor"></span></h1>
+      <p class="role-subtitle">Web3 Hub | On-chain Leaderboard | Sepolia Test Network</p>
+
+      <hr class="divider" />
+
+      <div class="section-label">// System Bio</div>
+      <p class="bio-text">
+        The Web3 side of Kumakami. Connect a wallet, then record your
+        <a href="https://newworldorder.fi" target="_blank" rel="noopener noreferrer">New World Order</a>
+        runs on-chain. Everything here runs on the Sepolia test network: free test ETH, no real money.
+      </p>
+
+      <div class="tags-container">
+        <span class="tag">[Sepolia]</span>
+        <span class="tag">[MetaMask]</span>
+        <span class="tag">[Smart_Contracts]</span>
+        <span class="tag">[ERC-20]</span>
+        <span class="tag">[On-chain Leaderboard]</span>
+        <span class="tag">[Testnet_Only]</span>
+      </div>
+
+      <!-- ===== Wallet ===== -->
+      <section id="wallet" aria-labelledby="wallet-label">
+        <div class="section-label" id="wallet-label">// Wallet Uplink</div>
+
+        <div class="wallet-console">
+          <div id="file-warn" class="notice warn" hidden>
+            <span class="notice-title">[!] Opened as a local file</span>
+            Wallets don't connect to pages opened straight from disk. Open this page through the
+            local preview server (http://localhost) instead.
+          </div>
+
+          <div id="no-wallet" class="notice warn" hidden>
+            <span class="notice-title">[!] MetaMask not detected</span>
+            No browser wallet was found. Install the MetaMask extension, then reload this page.
+            <div class="wallet-actions">
+              <a class="terminal-btn small" href="https://metamask.io/download/" target="_blank" rel="noopener noreferrer">
+                <span>[Get MetaMask]</span><span class="arrow">-&gt;</span>
+              </a>
+              <a id="mobile-link" class="terminal-btn small" href="#" hidden>
+                <span>[Open in MetaMask app]</span><span class="arrow">-&gt;</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="wrong-net" class="notice warn" hidden>
+            <span class="notice-title">[!] Wrong network</span>
+            Your wallet is on <strong id="wrong-net-name">another network</strong>. This hub only runs on Sepolia.
+            <div class="wallet-actions">
+              <button id="btn-switch" type="button" class="terminal-btn small warn">
+                <span>[Switch to Sepolia]</span><span class="arrow">-&gt;</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="readout" aria-live="polite">
+            <div class="readout-row">
+              <span class="readout-key">status</span>
+              <span class="readout-val"><span id="w-state-dot" class="state-dot" data-mode="warn"></span><span id="w-state">SCANNING FOR WALLET…</span></span>
+            </div>
+            <div class="readout-row" id="row-address" hidden>
+              <span class="readout-key">address</span>
+              <span class="readout-val">
+                <span id="w-address"></span>
+                <button id="btn-copy" type="button" class="terminal-btn small" hidden>[copy]</button>
+                <a id="link-explorer" class="terminal-btn small" href="#" target="_blank" rel="noopener noreferrer" hidden>[etherscan]</a>
+              </span>
+            </div>
+            <div class="readout-row">
+              <span class="readout-key">network</span>
+              <span class="readout-val"><span id="w-network">—</span><span id="w-net-flag" class="flag"></span></span>
+            </div>
+            <div class="readout-row" id="row-balance" hidden>
+              <span class="readout-key">balance</span>
+              <span class="readout-val" id="w-balance">—</span>
+            </div>
+          </div>
+
+          <div class="wallet-actions">
+            <button id="btn-connect" type="button" class="terminal-btn primary" hidden>
+              <span>[Connect Wallet]</span><span class="arrow">-&gt;</span>
+            </button>
+            <button id="btn-disconnect" type="button" class="terminal-btn" hidden>
+              <span>[Disconnect]</span><span class="arrow">x</span>
+            </button>
+          </div>
+
+          <p id="w-msg" class="wallet-msg" role="status"></p>
+        </div>
+      </section>
+
+      <!-- ===== Modules ===== -->
+      <div class="openx-section">
+        <div class="section-label">// Modules</div>
+        <p class="openx-intro">What this hub does, and what's coming next.</p>
+
+        <div class="openx-grid">
+          <a class="openx-card" href="token/">
+            <span class="openx-card-tag">[Live]</span>
+            <span class="openx-card-title">KUMA Token</span>
+            <span class="openx-card-text">Test ERC-20 token. Check your balance, send KUMA, and mint if you own the contract.</span>
+            <span class="openx-card-cta">Open dApp -&gt;</span>
+          </a>
+
+          <div class="openx-card pending">
+            <span class="openx-card-tag">[Soon]</span>
+            <span class="openx-card-title">Leaderboard</span>
+            <span class="openx-card-text">Game runs stored on-chain: final year, ideology, peak influence.</span>
+            <span class="openx-card-cta">Contract: pending</span>
+          </div>
+
+          <div class="openx-card pending">
+            <span class="openx-card-tag">[Planned]</span>
+            <span class="openx-card-title">Soulbound Badges</span>
+            <span class="openx-card-text">Non-transferable achievement tokens tied to your wallet.</span>
+            <span class="openx-card-cta">Status: planned</span>
+          </div>
+
+          <a class="openx-card" href="https://newworldorder.fi" target="_blank" rel="noopener noreferrer">
+            <span class="openx-card-tag">Game</span>
+            <span class="openx-card-title">New World Order</span>
+            <span class="openx-card-text">Geopolitical simulation, 2000 to ~2084. Play, then submit your run here.</span>
+            <span class="openx-card-cta">Play now -&gt;</span>
+          </a>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="section-label">// Disclosure</div>
+      <ul class="fine-print">
+        <li>Sepolia test network only. Test ETH has no value. Never send real funds here.</li>
+        <li>This site never asks for your seed phrase or private key. Anyone who does is scamming you.</li>
+        <li>Scores are reported by the game in your browser and can be faked. This is a demo, not a competition.</li>
+      </ul>
+
+      <hr class="divider" />
+
+      <div class="section-label">// Network Uplinks</div>
+      <div class="links-grid">
+        <a href="https://kumakami.fi" target="_blank" rel="noopener noreferrer" class="terminal-btn">
+          <span>[kumakami.fi]</span><span class="arrow">-&gt;</span>
+        </a>
+        <a href="https://newworldorder.fi" target="_blank" rel="noopener noreferrer" class="terminal-btn">
+          <span>[newworldorder.fi]</span><span class="arrow">-&gt;</span>
+        </a>
+        <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener noreferrer" class="terminal-btn">
+          <span>[Sepolia Faucet]</span><span class="arrow">-&gt;</span>
+        </a>
+        <a href="https://sepolia.etherscan.io" target="_blank" rel="noopener noreferrer" class="terminal-btn">
+          <span>[Sepolia Etherscan]</span><span class="arrow">-&gt;</span>
+        </a>
+      </div>
+
+      <footer class="terminal-footer">
+        <span>LOC: FI // NODE: KUMA-02</span>
+        <span>CHAIN: SEPOLIA 11155111</span>
+      </footer>
+    </div>
+  </main>
+
+  <script src="js/matrix.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/wallet.js"></script>
+</body>
+</html>
