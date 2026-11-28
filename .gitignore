@@ -1,0 +1,14 @@
+node_modules/
+
+# Hardhat build output
+artifacts/
+cache/
+types/
+coverage/
+
+# Local-chain deployments are throwaway (the chain resets every time `npm run node` restarts)
+ignition/deployments/chain-31337/
+frontend/contract.json
+
+.env
+.DS_Store

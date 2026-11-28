@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KUMA Token dApp</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>KUMA Token</h1>
+      <button id="connect" type="button">Connect wallet</button>
+    </header>
+
+    <p id="status" class="status" role="status">Not connected.</p>
+
+    <section id="wallet" class="card" hidden>
+      <h2>Your wallet</h2>
+      <dl>
+        <dt>Address</dt><dd id="address" class="mono">–</dd>
+        <dt>Network</dt><dd id="network">–</dd>
+        <dt>ETH balance</dt><dd id="eth-balance">–</dd>
+        <dt>KUMA balance</dt><dd id="kuma-balance">–</dd>
+      </dl>
+    </section>
+
+    <section id="token" class="card" hidden>
+      <h2>Token</h2>
+      <dl>
+        <dt>Contract</dt><dd id="contract" class="mono">–</dd>
+        <dt>Total supply</dt><dd id="supply">–</dd>
+        <dt>Max supply</dt><dd id="max-supply">–</dd>
+        <dt>Owner</dt><dd id="owner" class="mono">–</dd>
+      </dl>
+    </section>
+
+    <section id="transfer-card" class="card" hidden>
+      <h2>Send KUMA</h2>
+      <form id="transfer-form">
+        <label>Recipient address
+          <input id="transfer-to" placeholder="0x…" required autocomplete="off" spellcheck="false">
+        </label>
+        <label>Amount
+          <input id="transfer-amount" type="text" inputmode="decimal" placeholder="10" required>
+        </label>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <section id="mint-card" class="card" hidden>
+      <h2>Mint KUMA <span class="badge">owner only</span></h2>
+      <form id="mint-form">
+        <label>Recipient address
+          <input id="mint-to" placeholder="0x…" required autocomplete="off" spellcheck="false">
+        </label>
+        <label>Amount
+          <input id="mint-amount" type="text" inputmode="decimal" placeholder="100" required>
+        </label>
+        <button type="submit">Mint</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
