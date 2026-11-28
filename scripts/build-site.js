@@ -7,6 +7,6 @@ cpSync("frontend", "_site", {
   recursive: true,
   filter: (src) => !src.endsWith("contract.local.json"),
 });
-mkdirSync("_site/vendor", { recursive: true });
-cpSync("node_modules/ethers/dist/ethers.min.js", "_site/vendor/ethers.min.js");
+mkdirSync("_site/lib", { recursive: true });
+cpSync("node_modules/ethers/dist/ethers.min.js", "_site/lib/ethers.min.js");
 console.log("Built the website in _site/");

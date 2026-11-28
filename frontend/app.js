@@ -1,4 +1,4 @@
-import { ethers } from "./vendor/ethers.min.js";
+import { ethers } from "./lib/ethers.min.js";
 
 const NETWORK_NAMES = { 1: "Ethereum", 11155111: "Sepolia", 31337: "Hardhat (local)" };
 

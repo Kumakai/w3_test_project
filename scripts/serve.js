@@ -11,7 +11,7 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 
 createServer(async (req, res) => {
   const urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  const file = urlPath === "/vendor/ethers.min.js"
+  const file = urlPath === "/lib/ethers.min.js"
     ? ethersFile
     : normalize(join(root, urlPath === "/" ? "index.html" : urlPath));
   if (file !== ethersFile && !file.startsWith(root)) return res.writeHead(403).end();
